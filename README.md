@@ -1,2 +1,2 @@
-# Syncthing--
+# Syncthing_script_for_start_and_stop
 Syncthing的静默启动和关闭程序的vbs脚本
