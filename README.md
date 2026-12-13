@@ -1,2 +1,3 @@
 # Syncthing_script_for_start_and_stop
 Syncthing的静默启动和关闭程序的vbs脚本
+运行脚本前需要把vbs脚本放置于Syncthing.exe的文件夹位置里面
