@@ -1,27 +1,65 @@
 Set WshShell = CreateObject("WScript.Shell")
 Set fso = CreateObject("Scripting.FileSystemObject")
 
-' »ñÈ¡±¾½Å±¾ËùÔÚµÄÎÄ¼þ¼Ð£¨¶ø²»ÊÇµ±Ç°¹¤×÷Ä¿Â¼£¬Ë«»÷ÔËÐÐÒ²ÄÜÕýÈ·¶¨Î»£©
+' èŽ·å–æœ¬è„šæœ¬æ‰€åœ¨çš„æ–‡ä»¶å¤¹ï¼ˆè€Œä¸æ˜¯å½“å‰å·¥ä½œç›®å½•ï¼ŒåŒå‡»è¿è¡Œä¹Ÿèƒ½æ­£ç¡®å®šä½ï¼‰
 scriptDir = fso.GetParentFolderName(WScript.ScriptFullName)
 
-' Æ´³öÍ¬Ä¿Â¼ÏÂµÄ syncthing.exe ÍêÕûÂ·¾¶
+' æ‹¼å‡ºåŒç›®å½•ä¸‹çš„ syncthing.exe å®Œæ•´è·¯å¾„
 exePath = fso.BuildPath(scriptDir, "syncthing.exe")
 
-' ÏÈÐ£ÑéÎÄ¼þÊÇ·ñÕæµÄ´æÔÚ£¬²»´æÔÚ¾Íµ¯´°±¨´í£¬±ÜÃâ¡°¼ÙÆô¶¯¡±
+' Syncthing ç®¡ç†é¡µé¢åœ°å€ï¼ˆå¦‚æžœæ”¹è¿‡ç«¯å£ï¼Œåªéœ€ä¿®æ”¹è¿™é‡Œï¼‰
+uiUrl = "http://localhost:8384"
+
+' å…ˆæ ¡éªŒæ–‡ä»¶æ˜¯å¦çœŸçš„å­˜åœ¨ï¼Œä¸å­˜åœ¨å°±å¼¹çª—æŠ¥é”™ï¼Œé¿å…"å‡å¯åŠ¨"
 If Not fso.FileExists(exePath) Then
-    MsgBox "ÔÚµ±Ç°ÎÄ¼þ¼ÐÀïÃ»ÓÐÕÒµ½ syncthing.exe£º" & vbCrLf & _
+    MsgBox "åœ¨å½“å‰æ–‡ä»¶å¤¹é‡Œæ²¡æœ‰æ‰¾åˆ° syncthing.exeï¼š" & vbCrLf & _
            exePath & vbCrLf & vbCrLf & _
-           "ÇëÈ·ÈÏ½Å±¾ºÍ exe ·ÅÔÚÍ¬Ò»¸öÄ¿Â¼£¬»ò¼ì²é½âÑ¹ºóÊÇ·ñ»¹Ì×ÁËÒ»²ãÎÄ¼þ¼Ð¡£", _
-           48, "ÕÒ²»µ½³ÌÐò"
+           "è¯·ç¡®è®¤è„šæœ¬å’Œ exe æ”¾åœ¨åŒä¸€ä¸ªç›®å½•ï¼Œæˆ–æ£€æŸ¥è§£åŽ‹åŽæ˜¯å¦è¿˜å¥—äº†ä¸€å±‚æ–‡ä»¶å¤¹ã€‚", _
+           48, "æ‰¾ä¸åˆ°ç¨‹åº"
     WScript.Quit
 End If
 
-' ¹¹½¨Æô¶¯ÃüÁî£¨exe Â·¾¶ÓÃË«ÒýºÅ°üÆðÀ´£¬·ÀÖ¹Â·¾¶º¬¿Õ¸ñ³ö´í£©
+' æž„å»ºå¯åŠ¨å‘½ä»¤ï¼ˆexe è·¯å¾„ç”¨åŒå¼•å·åŒ…èµ·æ¥ï¼Œé˜²æ­¢è·¯å¾„å«ç©ºæ ¼å‡ºé”™ï¼‰
+' --no-browserï¼šä¸è®© Syncthing è‡ªå·±å¼¹æµè§ˆå™¨ï¼Œæ”¹ç”±æœ¬è„šæœ¬åœ¨ç½‘é¡µå°±ç»ªåŽæ‰“å¼€
 cmd = """" & exePath & """ --no-console --no-browser"
 
-' 0 = ÍêÈ«Òþ²ØºÚ´°¿Ú£»False = ²»µÈ´ý³ÌÐò½áÊø£¨ºóÌ¨ÔËÐÐ£©
+' 0 = å®Œå…¨éšè—é»‘çª—å£ï¼›False = ä¸ç­‰å¾…ç¨‹åºç»“æŸï¼ˆåŽå°è¿è¡Œï¼‰
 WshShell.Run cmd, 0, False
 
-MsgBox "Syncthing ÒÑÔÚºóÌ¨¾²Ä¬Æô¶¯£¡" & vbCrLf & _
-       "³ÌÐòÎ»ÖÃ£º" & exePath & vbCrLf & vbCrLf & _
-       "Äã¿ÉÒÔËæÊ±Í¨¹ýä¯ÀÀÆ÷·ÃÎÊ http://localhost:8384 ½øÐÐ¹ÜÀí¡£", 64, "Æô¶¯³É¹¦"
+' ç­‰å¾…ç®¡ç†é¡µé¢å°±ç»ªï¼ˆæœ€å¤š 20 ç§’ï¼‰ï¼Œå°±ç»ªåŽè‡ªåŠ¨ç”¨é»˜è®¤æµè§ˆå™¨æ‰“å¼€
+If WaitForUrl(uiUrl, 20) Then
+    WshShell.Run """" & uiUrl & """", 1, False
+    MsgBox "Syncthing å·²åœ¨åŽå°é™é»˜å¯åŠ¨ï¼Œå¹¶å·²è‡ªåŠ¨æ‰“å¼€ç®¡ç†é¡µé¢ï¼š" & vbCrLf & _
+           uiUrl & vbCrLf & vbCrLf & _
+           "ç¨‹åºä½ç½®ï¼š" & exePath, 64, "å¯åŠ¨æˆåŠŸ"
+Else
+    MsgBox "Syncthing å·²å¯åŠ¨ï¼Œä½†ç®¡ç†é¡µé¢æš‚æ—¶æ²¡æœ‰å“åº”ã€‚" & vbCrLf & _
+           "è¯·ç¨åŽåœ¨æµè§ˆå™¨ä¸­æ‰‹åŠ¨è®¿é—®ï¼š" & uiUrl & vbCrLf & vbCrLf & _
+           "ç¨‹åºä½ç½®ï¼š" & exePath, 48, "å¯åŠ¨æˆåŠŸï¼ˆç½‘é¡µæœªå°±ç»ªï¼‰"
+End If
+
+' è½®è¯¢æ£€æµ‹ç½‘é¡µæ˜¯å¦å¯è®¿é—®ï¼šæ¯ 0.5 ç§’ä¸€æ¬¡ï¼Œæœ€å¤šçº¦ maxSeconds ç§’
+Function WaitForUrl(url, maxSeconds)
+    Dim i, attempts
+    attempts = maxSeconds * 2
+    For i = 1 To attempts
+        If IsUrlReady(url) Then
+            WaitForUrl = True
+            Exit Function
+        End If
+        WScript.Sleep 500
+    Next
+    WaitForUrl = False
+End Function
+
+' æ£€æµ‹å•ä¸ª URL æ˜¯å¦æœ‰å“åº”ï¼ˆstatus > 0 å³è®¤ä¸ºæœåŠ¡å·²å°±ç»ªï¼‰
+Function IsUrlReady(url)
+    Dim http, status
+    On Error Resume Next
+    Set http = CreateObject("MSXML2.XMLHTTP")
+    http.Open "GET", url, False
+    http.Send
+    status = http.status
+    IsUrlReady = (status > 0)
+    On Error GoTo 0
+End Function
